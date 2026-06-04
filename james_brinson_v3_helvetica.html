@@ -1,0 +1,152 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .p3{background:#fff;color:#0d0d0d;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;min-height:100vh}
+  .p3 nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2.5rem;position:sticky;top:0;background:#fff;border-bottom:2px solid #0d0d0d;z-index:10}
+  .p3 .logo{font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+  .p3 .nav-r{display:flex;gap:0;border-left:2px solid #0d0d0d}
+  .p3 .nav-r a{font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#0d0d0d;text-decoration:none;cursor:pointer;padding:0.4rem 1.1rem;border-right:2px solid #0d0d0d;transition:background 0.15s}
+  .p3 .nav-r a:hover{background:#0d0d0d;color:#fff}
+  .p3 .hero{display:grid;grid-template-columns:1fr 420px;min-height:420px;border-bottom:2px solid #0d0d0d}
+  .p3 .hero-l{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid #0d0d0d}
+  .p3 .hero-r{background:#0d0d0d;padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between}
+  .p3 .tag-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .p3 .tag{font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.28rem 0.65rem;border:1.5px solid #0d0d0d;color:#0d0d0d}
+  .p3 .main-title{font-size:clamp(3.5rem,8vw,6.2rem);font-weight:700;line-height:0.88;letter-spacing:-0.04em;margin-bottom:1.5rem}
+  .p3 .main-title .accent{background:#0d0d0d;color:#fff;padding:0 6px;display:inline-block}
+  .p3 .hero-sub{font-size:0.82rem;font-weight:400;color:#555;line-height:1.7;max-width:380px}
+  .p3 .reel-area{display:flex;flex-direction:column;gap:1rem}
+  .p3 .reel-num{font-size:3.8rem;font-weight:700;color:#fff;line-height:1;letter-spacing:-0.04em}
+  .p3 .reel-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.2rem}
+  .p3 .reel-divider{height:1px;background:rgba(255,255,255,0.15);margin:1rem 0}
+  .p3 .play-btn{border:2px solid #fff;background:transparent;color:#fff;font-family:inherit;font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.85rem 1.5rem;cursor:pointer;display:flex;align-items:center;gap:0.7rem;transition:background 0.15s,color 0.15s;width:100%}
+  .p3 .play-btn:hover{background:#fff;color:#0d0d0d}
+  .p3 .work-section{border-bottom:2px solid #0d0d0d}
+  .p3 .work-title-bar{display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;border-bottom:2px solid #0d0d0d;background:#f5f5f5}
+  .p3 .wt{font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+  .p3 .cards{display:grid;grid-template-columns:repeat(3,1fr)}
+  .p3 .card{border-right:2px solid #0d0d0d}
+  .p3 .card:last-child{border-right:none}
+  .p3 .card-thumb{aspect-ratio:4/3;background:#f5f5f5;border-bottom:2px solid #0d0d0d;display:flex;align-items:center;justify-content:center;position:relative}
+  .p3 .card-num{position:absolute;top:1rem;left:1rem;font-size:0.58rem;font-weight:700;color:#bbb;letter-spacing:0.1em}
+  .p3 .card-thumb i{font-size:30px;color:#ccc}
+  .p3 .card-body{padding:1.2rem 1.5rem}
+  .p3 .card-tag{font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#888;margin-bottom:0.4rem}
+  .p3 .card-title{font-size:0.88rem;font-weight:700;color:#0d0d0d;margin-bottom:0.3rem;line-height:1.3;letter-spacing:-0.01em}
+  .p3 .card-result{display:inline-block;font-size:0.62rem;font-weight:700;letter-spacing:0.08em;background:#0d0d0d;color:#fff;padding:0.2rem 0.55rem;margin-top:0.4rem;text-transform:uppercase}
+  .p3 .bottom{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #0d0d0d}
+  .p3 .tools-col{padding:2.5rem;border-right:2px solid #0d0d0d}
+  .p3 .contact-col{padding:2.5rem;background:#0d0d0d;color:#fff}
+  .p3 .col-heading{font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:2px solid currentColor}
+  .p3 .tool-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .p3 .ttag{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.7rem;border:1.5px solid #0d0d0d;color:#0d0d0d}
+  .p3 .contact-big{font-size:clamp(1.5rem,4vw,2.8rem);font-weight:700;line-height:1.05;color:#fff;margin-bottom:1.5rem;letter-spacing:-0.03em}
+  .p3 .contact-email{font-size:0.72rem;font-weight:400;color:rgba(255,255,255,0.5);margin-bottom:2rem;letter-spacing:0.02em}
+  .p3 .avail{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid rgba(255,255,255,0.3);padding:0.4rem 0.85rem;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#fff}
+  .p3 .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0}
+  .p3 footer{display:flex;justify-content:space-between;padding:1rem 2.5rem;border-top:2px solid #0d0d0d;background:#f5f5f5}
+  .p3 .ft{font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#aaa}
+</style>
+
+<div class="p3">
+  <nav>
+    <div class="logo">James Brinson</div>
+    <div class="nav-r">
+      <a>Work</a><a>About</a><a>Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-l">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Performance</span>
+          <span class="tag">Marketing</span>
+          <span class="tag">Video Editor</span>
+        </div>
+        <h1 class="main-title">JAMES<br><span class="accent">BRINSON</span></h1>
+      </div>
+      <p class="hero-sub">I edit ads that perform. Hooks, cuts and motion that stop the scroll — built for Meta, TikTok, YouTube and beyond.</p>
+    </div>
+    <div class="hero-r">
+      <div class="reel-area">
+        <div>
+          <div class="reel-num">60+</div>
+          <div class="reel-label">Campaigns edited</div>
+        </div>
+        <div class="reel-divider"></div>
+        <div>
+          <div class="reel-num">4.2×</div>
+          <div class="reel-label">Average ROAS lift</div>
+        </div>
+      </div>
+      <button class="play-btn" onclick="sendPrompt('Can you help me write 3 different hook options for my portfolio showreel intro?')">
+        <i class="ti ti-player-play" aria-hidden="true"></i> Play showreel ↗
+      </button>
+    </div>
+  </div>
+
+  <div class="work-section">
+    <div class="work-title-bar">
+      <span class="wt">Selected work</span>
+      <span class="wt" style="color:#aaa">2022 — 2026</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-thumb"><span class="card-num">01</span><i class="ti ti-device-tv" aria-hidden="true"></i></div>
+        <div class="card-body">
+          <div class="card-tag">Meta · Paid Social</div>
+          <div class="card-title">Brand Campaign — 30s Hook Edit</div>
+          <div class="card-result">4.2× ROAS</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-thumb"><span class="card-num">02</span><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+        <div class="card-body">
+          <div class="card-tag">TikTok · UGC</div>
+          <div class="card-title">Product Launch UGC Series</div>
+          <div class="card-result">12M impressions</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-thumb"><span class="card-num">03</span><i class="ti ti-brand-youtube" aria-hidden="true"></i></div>
+        <div class="card-body">
+          <div class="card-tag">YouTube · Pre-roll</div>
+          <div class="card-title">SaaS Awareness — 60s</div>
+          <div class="card-result">22% VTR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="tools-col">
+      <div class="col-heading">Toolkit</div>
+      <div class="tool-tags">
+        <span class="ttag">Premiere Pro</span>
+        <span class="ttag">After Effects</span>
+        <span class="ttag">DaVinci</span>
+        <span class="ttag">Meta Ads</span>
+        <span class="ttag">TikTok</span>
+        <span class="ttag">YouTube</span>
+        <span class="ttag">9:16</span>
+        <span class="ttag">1:1</span>
+        <span class="ttag">16:9</span>
+        <span class="ttag">Frame.io</span>
+        <span class="ttag">Hook Writing</span>
+        <span class="ttag">A/B Testing</span>
+      </div>
+    </div>
+    <div class="contact-col">
+      <div class="col-heading" style="border-color:rgba(255,255,255,0.2)">Let's work</div>
+      <div class="contact-big">Got a brief?<br>Let's talk.</div>
+      <div class="contact-email">hello@jamesbrinson.com</div>
+      <div class="avail"><span class="dot"></span>Available for projects</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="ft">© 2026 James Brinson</span>
+    <span class="ft">Performance Marketing Editor</span>
+  </footer>
+</div>
